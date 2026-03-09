@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<!-- DOCTYPE declares this as an HTML5 document -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <!-- charset ensures emojis and special characters display correctly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- viewport makes the page responsive on phones and tablets -->
+  <meta name="description" content="Doodle Drop - A fun weekly art challenge and gallery for creative people of all skill levels!" />
+  <meta name="keywords" content="drawing, art, doodle, challenge, gallery, creative" />
+  <meta name="author" content="Your Name Here" />
+  <title>Doodle Drop 🎨 | Home</title>
+  <!-- Stylesheet link (you'll create this in Weeks 2-3) -->
+  <!-- <link rel="stylesheet" href="style.css" /> -->
+</head>
+
+<body>
+
+  <!-- ===== HEADER: Logo + Site Title + Navigation ===== -->
+  <header>
+    <!-- Site branding -->
+    <figure>
+      <img
+        src="images/doodle-drop-logo.png"
+        alt="Doodle Drop logo - a colorful paintbrush dripping paint"
+        width="80"
+        height="80"
+      />
+      <figcaption>Where Every Doodle Counts!</figcaption>
+    </figure>
+
+    <h1>🎨 Doodle Drop</h1>
+    <p><em>Sketch. Share. Inspire.</em></p>
+
+    <!-- NAV: Main site navigation -->
+    <nav>
+      <ul>
+        <li><a href="index.html">🏠 Home</a></li>
+        <li><a href="challenge.html">✏️ This Week's Challenge</a></li>
+        <li><a href="gallery.html">🖼️ Gallery</a></li>
+        <li><a href="about.html">ℹ️ About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN: Primary page content ===== -->
+  <main>
+
+    <!-- SECTION: Hero banner / Welcome message -->
+    <section id="hero">
+      <h2>Welcome to Doodle Drop! 🌈</h2>
+      <p>
+        Whether you're a professional artist or just love to doodle on napkins,
+        <mark>Doodle Drop</mark> is your creative home. Every week we post a
+        brand new drawing challenge — and everyone's invited to participate!
+      </p>
+      <a href="challenge.html">
+        <button>✏️ See This Week's Challenge!</button>
+      </a>
+      <a href="gallery.html">
+        <button>🖼️ Browse the Gallery</button>
+      </a>
+    </section>
+
+    <!-- SECTION: Featured weekly challenge preview -->
+    <section id="featured-challenge">
+      <h2>🌟 This Week's Challenge</h2>
+
+      <!-- ARTICLE: Self-contained challenge card -->
+      <article id="challenge-card">
+        <h3>Challenge #42 — "Underwater Dreams" 🐠</h3>
+        <p>
+          Draw anything that lives, floats, or sinks beneath the ocean waves!
+          Mermaids, fish, submarines, treasure chests — your imagination is
+          the only limit.
+        </p>
+
+        <!-- FIGURE: Challenge inspiration image -->
+        <figure>
+          <img
+            src="images/underwater-challenge.png"
+            alt="Colorful underwater scene with fish and coral as inspiration for the weekly challenge"
+            width="500"
+            height="300"
+          />
+          <figcaption>🎨 Theme inspiration — "Underwater Dreams"</figcaption>
+        </figure>
+
+        <!-- TIME: Challenge deadline using datetime attribute -->
+        <p>
+          ⏰ Deadline: <time datetime="2025-11-23">Sunday, November 23, 2025</time>
+        </p>
+
+        <!-- PROGRESS: Shows how full the submission gallery is -->
+        <h4>Submissions So Far:</h4>
+        <label for="submissionProgress">Gallery filling up!</label>
+        <progress id="submissionProgress" value="73" max="100">73%</progress>
+        <p><small>73 out of 100 spots filled — submit yours before it's full!</small></p>
+      </article>
+    </section>
+
+    <!-- SECTION: Quick Join Form -->
+    <section id="join">
+      <h2>🖌️ Join the Fun!</h2>
+      <p>Sign up to get weekly challenge alerts and never miss a drop.</p>
+
+      <form action="challenge.html" method="get">
+
+        <!-- Text: Artist name -->
+        <label for="artistName">Your Artist Name:</label>
+        <input
+          type="text"
+          id="artistName"
+          name="artistName"
+          placeholder="e.g. SketchyStella"
+          maxlength="25"
+          required
+        />
+        <br /><br />
+
+        <!-- Email: For notifications -->
+        <label for="artistEmail">Email Address:</label>
+        <input
+          type="email"
+          id="artistEmail"
+          name="artistEmail"
+          placeholder="yourart@email.com"
+          required
+        />
+        <br /><br />
+
+        <!-- SELECT: Skill level -->
+        <label for="skillLevel">Your Skill Level:</label>
+        <select id="skillLevel" name="skillLevel">
+          <option value="beginner">🌱 Beginner (I doodle for fun!)</option>
+          <option value="intermediate">🎨 Intermediate (I draw regularly)</option>
+          <option value="advanced">⭐ Advanced (Trained artist)</option>
+          <option value="pro">🏆 Pro (This is my passion)</option>
+        </select>
+        <br /><br />
+
+        <!-- DATALIST: Favorite art style suggestions -->
+        <label for="artStyle">Favourite Art Style:</label>
+        <input
+          type="text"
+          id="artStyle"
+          name="artStyle"
+          list="styleOptions"
+          placeholder="Type or choose a style..."
+        />
+        <datalist id="styleOptions">
+          <option value="Cartoon"></option>
+          <option value="Anime / Manga"></option>
+          <option value="Watercolor"></option>
+          <option value="Sketch / Pencil"></option>
+          <option value="Digital Art"></option>
+          <option value="Abstract"></option>
+        </datalist>
+        <br /><br />
+
+        <!-- CHECKBOX: Notification preferences -->
+        <fieldset>
+          <legend>Notify me about:</legend>
+          <input type="checkbox" id="newChallenge" name="notify" value="challenge" checked />
+          <label for="newChallenge">New weekly challenges</label>
+          <br />
+          <input type="checkbox" id="galleryPick" name="notify" value="gallery" />
+          <label for="galleryPick">Gallery staff picks</label>
+          <br />
+          <input type="checkbox" id="winners" name="notify" value="winners" />
+          <label for="winners">Weekly winners announcement</label>
+        </fieldset>
+        <br />
+
+        <button type="submit">🚀 Join Doodle Drop!</button>
+        <button type="reset">🔄 Clear</button>
+      </form>
+    </section>
+
+    <!-- SECTION: Why Join — using an unordered list -->
+    <section id="why-join">
+      <h2>💡 Why Doodle Drop?</h2>
+      <ul>
+        <li>🎯 <strong>Weekly challenges</strong> to spark your creativity</li>
+        <li>🌍 A <strong>global community</strong> of artists at all skill levels</li>
+        <li>🏆 <strong>Winners spotlighted</strong> in our Hall of Fame gallery</li>
+        <li>📚 <strong>Free art tips</strong> and tutorials with every challenge</li>
+        <li>😊 A <strong>friendly, judgment-free</strong> creative space</li>
+      </ul>
+    </section>
+
+    <!-- SECTION: Stats using a definition list -->
+    <section id="stats">
+      <h2>📊 Doodle Drop by the Numbers</h2>
+      <dl>
+        <dt>🎨 Total Doodles Submitted</dt>
+        <dd>Over <strong>12,400</strong> artworks and counting!</dd>
+
+        <dt>👩‍🎨 Active Artists</dt>
+        <dd><strong>3,800+</strong> creators from 45 countries</dd>
+
+        <dt>✏️ Challenges Completed</dt>
+        <dd><strong>42 weekly challenges</strong> since launch</dd>
+
+        <dt>🏆 Winners Crowned</dt>
+        <dd><strong>126 artists</strong> featured in the Hall of Fame</dd>
+      </dl>
+
+      <!-- METER: Community happiness rating -->
+      <h3>Community Happiness Rating 😊</h3>
+      <label for="happyMeter">How happy our artists are:</label>
+      <meter id="happyMeter" value="4.8" min="0" max="5" low="2" high="4" optimum="5">
+        4.8 out of 5
+      </meter>
+      <p><small>4.8 / 5 stars based on 2,100 reviews</small></p>
+    </section>
+
+    <!-- SECTION: Past challenge previews (table) -->
+    <section id="past-challenges">
+      <h2>🗓️ Recent Challenges</h2>
+      <table border="1">
+        <caption>Previous Weekly Doodle Challenges</caption>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Theme</th>
+            <th>Date</th>
+            <th>Submissions</th>
+            <th>Winner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>41</td>
+            <td>🌙 Midnight City</td>
+            <td><time datetime="2025-11-09">Nov 9, 2025</time></td>
+            <td>98</td>
+            <td>@NeonNadia</td>
+          </tr>
+          <tr>
+            <td>40</td>
+            <td>🌿 Enchanted Forest</td>
+            <td><time datetime="2025-11-02">Nov 2, 2025</time></td>
+            <td>84</td>
+            <td>@WildBrushWendy</td>
+          </tr>
+          <tr>
+            <td>39</td>
+            <td>🤖 Robot Feelings</td>
+            <td><time datetime="2025-10-26">Oct 26, 2025</time></td>
+            <td>91</td>
+            <td>@CircuitSketch</td>
+          </tr>
+          <tr>
+            <td>38</td>
+            <td>🍂 Autumn Vibes</td>
+            <td><time datetime="2025-10-19">Oct 19, 2025</time></td>
+            <td>77</td>
+            <td>@LeafyLeo</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ASIDE: Tips sidebar -->
+    <aside>
+      <h3>🖌️ Quick Doodle Tips</h3>
+      <p>New to challenges? Here are some tips to get started:</p>
+      <ol>
+        <li>Don't overthink it — just start drawing!</li>
+        <li>Rough sketches are totally welcome.</li>
+        <li>Use any medium: pencil, pen, digital, watercolor.</li>
+        <li>Take a photo or scan your work to submit.</li>
+      </ol>
+
+      <!-- DETAILS/SUMMARY: Expandable FAQ items -->
+      <h3>❓ FAQ</h3>
+      <details>
+        <summary>Do I need to be a good artist?</summary>
+        <p>Not at all! Doodle Drop welcomes ALL skill levels. Even stick figures are celebrated here. 😄</p>
+      </details>
+      <details>
+        <summary>What tools can I use?</summary>
+        <p>Anything! Pencil, pen, markers, paint, or digital tools like Procreate or MS Paint.</p>
+      </details>
+      <details>
+        <summary>Is Doodle Drop free?</summary>
+        <p>100% free — always. No subscriptions, no hidden fees.</p>
+      </details>
+      <details>
+        <summary>Can I submit more than one doodle?</summary>
+        <p>Yes! You can submit up to 3 doodles per weekly challenge.</p>
+      </details>
+    </aside>
+
+    <!-- AUDIO: Optional ambient creative music -->
+    <section id="vibe-music">
+      <h3>🎵 Creative Vibes Playlist</h3>
+      <p>Put on some background music while you doodle!</p>
+      <audio controls loop>
+        <source src="audio/creative-vibes.mp3" type="audio/mpeg" />
+        <source src="audio/creative-vibes.ogg" type="audio/ogg" />
+        Your browser does not support the audio element.
+      </audio>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>🎨 <strong>Doodle Drop</strong> — Where Every Doodle Counts!</p>
+    <nav>
+      <a href="index.html">Home</a> |
+      <a href="challenge.html">Challenge</a> |
+      <a href="gallery.html">Gallery</a> |
+      <a href="about.html">About</a>
+    </nav>
+    <address>
+      Got questions? Email us: <a href="mailto:hello@doodledrop.com">hello@doodledrop.com</a>
+    </address>
+    <p>
+      <small>&copy; <time datetime="2025">2025</time> Doodle Drop. Made with 🎨 and lots of coffee.</small>
+    </p>
+  </footer>
+
+</body>
+</html>
